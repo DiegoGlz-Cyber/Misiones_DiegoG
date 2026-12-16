@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 6257270958145425023}
   - component: {fileID: 711439099318322407}
   - component: {fileID: 1032946520581191520}
-  - component: {fileID: -6595600392632993842}
   - component: {fileID: 6734878743648620966}
   - component: {fileID: 6820131080413258470}
-  - component: {fileID: -1133814544429448387}
+  - component: {fileID: -5451592120791824640}
   m_Layer: 0
   m_Name: Food_Pizza_01
   m_TagString: Untagged
@@ -108,18 +107,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   speed: 40
---- !u!114 &-6595600392632993842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120920893082312176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 562235be2e786d34582f124b4dbab36d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!65 &6734878743648620966
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -168,7 +155,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-1133814544429448387
+--- !u!114 &-5451592120791824640
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -177,6 +164,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 1120920893082312176}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08f20cd189d628840a64db4514399fe3, type: 3}
+  m_Script: {fileID: 11500000, guid: 2c52ee72091692143869a36cdefe1fd7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectCollisions
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds

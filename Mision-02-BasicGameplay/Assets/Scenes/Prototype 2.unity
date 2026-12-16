@@ -394,7 +394,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: 3bd8a450fcb589542a7843ea7bda2ee6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 555850535}
+      addedObject: {fileID: 555850538}
   m_SourcePrefab: {fileID: 100100000, guid: 3bd8a450fcb589542a7843ea7bda2ee6, type: 3}
 --- !u!1 &475985833
 GameObject:
@@ -583,7 +583,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 3bd8a450fcb589542a7843ea7bda2ee6, type: 3}
   m_PrefabInstance: {fileID: 440319423}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &555850535
+--- !u!114 &555850538
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -592,80 +592,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 555850534}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 250d8479a37eef44a9cc9457f68c72a8, type: 3}
+  m_Script: {fileID: 11500000, guid: 38e917c52987daa41af6a0305d9813c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 15
-  xRange: 20
   projectilePrefab: {fileID: 1120920893082312176, guid: 418926c5dcb0b0a408ccf5d5eec6cc89, type: 3}
-  MoveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 5aca7bcb-2634-4626-b6b0-15a84181e5c0
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 2D Vector
-      m_Id: ae683c0a-fac0-4b5e-8b35-b7b1f2c13871
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: 6a13dc14-7222-4c66-bbca-387eaef074f6
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: 793f6be8-ca15-4dea-bbdb-eda078c99985
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: left
-      m_Id: bd0ebbe5-0b31-48f5-b810-d923d3313fb6
-      m_Path: <Keyboard>/a
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: right
-      m_Id: cb789c6f-047e-4238-ba71-450e0d2ca972
-      m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    m_Flags: 0
-    m_Priority: 0
-  ShootAction:
-    m_Name: Shoot
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 3db75805-e082-416e-8864-fffce8a58a40
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: b4fd1c40-f119-4d1a-a038-efb751d34620
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Shoot
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
 --- !u!850595691 &819229648
 LightingSettings:
   m_ObjectHideFlags: 0
@@ -867,6 +797,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1726556749}
   - component: {fileID: 1726556748}
+  - component: {fileID: 1726556750}
   m_Layer: 0
   m_Name: SpawnManager
   m_TagString: Untagged
@@ -891,7 +822,7 @@ MonoBehaviour:
   - {fileID: 2116185730463680466, guid: 38463533f2417d645b8178cefe3d8bb0, type: 3}
   - {fileID: 6938936055855943284, guid: 4763fcec602d0464989d8befb39848c3, type: 3}
   spawnAction:
-    m_Name: 
+    m_Name: Spawn
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 2bbab047-af67-4fa7-a166-a7b23d8af588
@@ -915,6 +846,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1726556750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726556747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45c0e1f24e2ce4a5b9bf1f3a7499cd45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
+  pooledObjects: []
+  objectToPool: {fileID: 1120920893082312176, guid: 418926c5dcb0b0a408ccf5d5eec6cc89, type: 3}
+  amountToPool: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

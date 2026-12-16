@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 3051734925043583858}
   - component: {fileID: 9143696537317660429}
   - component: {fileID: 5616004858983380925}
-  - component: {fileID: 1509061541427016134}
   - component: {fileID: -346015487166754696}
+  - component: {fileID: -771951007664842802}
   m_Layer: 0
   m_Name: Animal_Chick
   m_TagString: Untagged
@@ -72,18 +72,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   speed: 5
---- !u!114 &1509061541427016134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 780792475087000595}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 562235be2e786d34582f124b4dbab36d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!65 &-346015487166754696
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -105,6 +93,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-771951007664842802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780792475087000595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c52ee72091692143869a36cdefe1fd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!1 &868050050249461206
 GameObject:
   m_ObjectHideFlags: 0
