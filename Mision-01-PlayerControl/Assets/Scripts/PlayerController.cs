@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-   public float speed = 5.0f;
-   public float turnspeed = 100f;
+   [SerializeField] private float speed = 5.0f;
+   [SerializeField] private float turnspeed = 100f;
    public InputAction MoveAction;
    private Vector2 moveInput;
 
