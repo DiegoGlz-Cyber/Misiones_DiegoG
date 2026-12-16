@@ -13,8 +13,9 @@ public class AimController : MonoBehaviour
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 35f;
 
-    [Header("Disparo")]
+    [Header("Disparo y Referencias")]
     [SerializeField] private float maxRange = 100f;
+    [SerializeField] private TargetSpawner targetSpawner;
 
     private float yaw;
     private float pitch;
@@ -33,19 +34,21 @@ public class AimController : MonoBehaviour
 
     private void Start()
     {
+        if (targetSpawner == null)
+        {
+            targetSpawner = FindFirstObjectByType<TargetSpawner>();
+        }
         LockCursor();
     }
 
     private void Update()
     {
-        // Liberar cursor con Esc
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             UnlockCursor();
             return;
         }
 
-        // Si el cursor esta libre, un clic vuelve a bloquearlo sin disparar
         if (Cursor.lockState != CursorLockMode.Locked)
         {
             if (shootAction.WasPressedThisFrame())
@@ -82,7 +85,23 @@ public class AimController : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, maxRange))
         {
-            Debug.Log($"Impacto en: {hit.collider.name} | Posicion: {hit.point}");
+            if (hit.collider.CompareTag("Target"))
+            {
+                hit.collider.enabled = false;
+                Destroy(hit.collider.gameObject);
+                if (targetSpawner != null) targetSpawner.SpawnTarget();
+                Debug.Log("Acierto! +100 puntos");
+            }
+            else if (hit.collider.CompareTag("Penalty"))
+            {
+                hit.collider.enabled = false;
+                Destroy(hit.collider.gameObject);
+                Debug.Log("Penalizacion! -50 puntos");
+            }
+            else
+            {
+                Debug.Log($"Disparo fallado (impacto en {hit.collider.name})");
+            }
         }
         else
         {
