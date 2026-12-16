@@ -16,9 +16,24 @@ public class AimController : MonoBehaviour
     [Header("Disparo y Referencias")]
     [SerializeField] private float maxRange = 100f;
     [SerializeField] private TargetSpawner targetSpawner;
+    [SerializeField] private GameManager gameManager;
+
+    [Header("Retroceso del Arma y Feedback")]
+    [SerializeField] private Transform gunTransform;
+    [SerializeField] private float recoilDistance = 0.08f;
+    [SerializeField] private float recoilRecoverySpeed = 12f;
+    [SerializeField] private GameObject hitParticlesPrefab;
+
+    [Header("Audio (Opcional)")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip penaltyClip;
+    [SerializeField] private AudioClip missClip;
 
     private float yaw;
     private float pitch;
+    private bool canShoot;
+    private Vector3 gunInitialLocalPos;
 
     private void OnEnable()
     {
@@ -34,15 +49,29 @@ public class AimController : MonoBehaviour
 
     private void Start()
     {
-        if (targetSpawner == null)
+        if (targetSpawner == null) targetSpawner = FindFirstObjectByType<TargetSpawner>();
+        if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+
+        if (gunTransform != null)
         {
-            targetSpawner = FindFirstObjectByType<TargetSpawner>();
+            gunInitialLocalPos = gunTransform.localPosition;
         }
-        LockCursor();
     }
 
     private void Update()
     {
+        if (gunTransform != null)
+        {
+            gunTransform.localPosition = Vector3.Lerp(
+                gunTransform.localPosition,
+                gunInitialLocalPos,
+                Time.deltaTime * recoilRecoverySpeed
+            );
+        }
+
+        if (!canShoot) return;
+
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             UnlockCursor();
@@ -81,6 +110,11 @@ public class AimController : MonoBehaviour
 
     private void Shoot()
     {
+        if (gunTransform != null)
+        {
+            gunTransform.localPosition = gunInitialLocalPos + new Vector3(0f, 0f, -recoilDistance);
+        }
+
         Ray ray = new Ray(transform.position, transform.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hit, maxRange))
@@ -88,25 +122,54 @@ public class AimController : MonoBehaviour
             if (hit.collider.CompareTag("Target"))
             {
                 hit.collider.enabled = false;
+                SpawnParticles(hit);
+                PlaySound(hitClip);
                 Destroy(hit.collider.gameObject);
+
                 if (targetSpawner != null) targetSpawner.SpawnTarget();
-                Debug.Log("Acierto! +100 puntos");
+                if (gameManager != null) gameManager.RegisterHit();
             }
             else if (hit.collider.CompareTag("Penalty"))
             {
                 hit.collider.enabled = false;
+                SpawnParticles(hit);
+                PlaySound(penaltyClip);
                 Destroy(hit.collider.gameObject);
-                Debug.Log("Penalizacion! -50 puntos");
+
+                if (gameManager != null) gameManager.RegisterPenalty();
             }
             else
             {
-                Debug.Log($"Disparo fallado (impacto en {hit.collider.name})");
+                PlaySound(missClip);
+                if (gameManager != null) gameManager.RegisterMiss();
             }
         }
         else
         {
-            Debug.Log("Disparo fallado (sin impacto)");
+            PlaySound(missClip);
+            if (gameManager != null) gameManager.RegisterMiss();
         }
+    }
+
+    private void SpawnParticles(RaycastHit hit)
+    {
+        if (hitParticlesPrefab != null)
+        {
+            Instantiate(hitParticlesPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+        }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+    }
+
+    public void SetCanShoot(bool value)
+    {
+        canShoot = value;
     }
 
     public void LockCursor()
